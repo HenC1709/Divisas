@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es" data-type="software">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f6ef">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <meta name="description" content="Convierte divisas y consulta el historial de tipos de cambio de referencia.">
+    <title>Divisas Mágicas · Conversor de divisas</title>
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/converter.css">
+    <link rel="stylesheet" href="/css/flags.css">
+    <script type="module" src="/js/app.js"></script>
+</head>
+<body id="inicio">
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-exchange" viewBox="0 0 24 24">
+            <path d="M3.5 8h16m-4-4 4 4-4 4M20.5 16h-16m4-4-4 4 4 4"/>
+        </symbol>
+        <symbol id="icon-converter" viewBox="0 0 24 24">
+            <rect x="5" y="3" width="14" height="18" rx="3"/>
+            <path d="M8.5 8h7m-7 4h1m5 0h1m-7 4h1m5 0h1"/>
+        </symbol>
+        <symbol id="icon-trend" viewBox="0 0 24 24">
+            <path d="M3 17l6-6 4 4 7-8m-5 0h5v5"/>
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9"/>
+            <path d="M3 12h18"/>
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path d="M4 12h15m-6-6 6 6-6 6"/>
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M7 7h10v10"/>
+        </symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M7 3v4m10-4v4M3 11h18"/>
+        </symbol>
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5m0-8h.01"/>
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#conversor">Saltar al conversor</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="#inicio">
+                <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-exchange"/></svg></span>
+                <span>Divisas Mágicas</span>
+            </a>
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a class="nav-link" href="#conversor">Conversor</a>
+                <a class="nav-link" href="#mercados">Mercados</a>
+            </nav>
+            <a class="source-link" href="https://frankfurter.dev/" target="_blank" rel="noopener" aria-label="Frankfurter, fuente de datos (abre en otra pestaña)">
+                Datos de Frankfurter
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <header class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy" data-enter>
+                <h1 id="hero-title">Cambio de <em>divisas</em></h1>
+                <p class="hero-description">Convierte monedas y consulta hasta un año de historial de tasas.</p>
+            </div>
+            <div class="hero-art">
+                <img src="/assets/monedas.jpg" width="1050" height="700" alt="" decoding="async">
+            </div>
+        </header>
+
+        <noscript><p class="notice">Activa JavaScript para usar el conversor y consultar las tasas.</p></noscript>
+
+        <div class="dashboard" id="conversor" tabindex="-1">
+            <section class="card converter-card" aria-labelledby="converter-title">
+                <div class="card-heading">
+                    <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-converter"/></svg></span>
+                    <div><h2 id="converter-title">Conversor</h2><p>Usa coma o punto para los decimales.</p></div>
+                </div>
+
+                <form id="converter-form" novalidate>
+                    <div class="converter-fields">
+                        <div class="converter-field">
+                            <div class="field-amount">
+                                <label for="amount">Importe</label>
+                                <input id="amount" name="amount" value="1000" inputmode="decimal" maxlength="28" autocomplete="off" aria-describedby="conversion-message">
+                            </div>
+                            <div class="currency-select">
+                                <span class="currency-flag" id="from-flag" data-currency="USD" aria-hidden="true"></span>
+                                <span class="currency-symbol" id="from-symbol" aria-hidden="true">USD</span>
+                                <label class="visually-hidden" for="from-currency">Moneda de origen</label>
+                                <select id="from-currency" name="from"><option value="USD">USD</option></select>
+                                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+                            </div>
+                        </div>
+
+                        <div class="swap-row">
+                            <button id="swap-currencies" class="swap-button" type="button" aria-label="Intercambiar monedas" title="Intercambiar monedas">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-exchange"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="converter-field result-field">
+                            <div class="field-amount">
+                                <span id="result-label">Importe convertido</span>
+                                <output id="converted-amount" for="amount from-currency to-currency" aria-labelledby="result-label" aria-live="polite">—</output>
+                            </div>
+                            <div class="currency-select">
+                                <span class="currency-flag" id="to-flag" data-currency="EUR" aria-hidden="true"></span>
+                                <span class="currency-symbol" id="to-symbol" aria-hidden="true">EUR</span>
+                                <label class="visually-hidden" for="to-currency">Moneda de destino</label>
+                                <select id="to-currency" name="to"><option value="EUR">EUR</option></select>
+                                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="notice" id="conversion-message" aria-live="polite" hidden></p>
+                    <button class="primary-button" id="convert-button" type="submit">
+                        <span>Convertir divisas</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                    </button>
+                </form>
+
+                <div class="conversion-meta" aria-live="polite">
+                    <p class="conversion-reference"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg><span id="conversion-rate">Tasa de referencia</span></p>
+                    <p class="conversion-date"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><span id="conversion-date"></span></p>
+                </div>
+            </section>
+
+            <section class="card history-card" aria-labelledby="history-title">
+                <div class="card-heading">
+                    <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"/></svg></span>
+                    <div><h2 id="history-title">Historial de tasas</h2><p>Variación del par seleccionado.</p></div>
+                </div>
+
+                <div class="chart-toolbar">
+                    <div class="chart-quote">
+                        <p class="chart-pair" id="chart-pair">USD / EUR</p>
+                        <div class="chart-metrics">
+                            <strong id="chart-value">—</strong>
+                            <span class="chart-change" id="chart-change" hidden></span>
+                        </div>
+                    </div>
+                    <div class="chart-periods" id="chart-periods" role="group" aria-label="Periodo del gráfico">
+                        <button type="button" data-days="7" aria-pressed="false" aria-label="7 días">7D</button>
+                        <button type="button" data-days="30" aria-pressed="true" aria-label="30 días">1M</button>
+                        <button type="button" data-days="90" aria-pressed="false" aria-label="90 días">3M</button>
+                        <button type="button" data-days="365" aria-pressed="false" aria-label="365 días">1A</button>
+                    </div>
+                </div>
+
+                <div class="chart-display">
+                    <canvas id="history-chart" role="img" aria-label="Gráfico del tipo de cambio histórico"></canvas>
+                    <p id="chart-message" class="chart-message" role="status">Cargando historial…</p>
+                </div>
+                <div class="chart-footer">
+                    <span><span class="legend-dot" aria-hidden="true"></span>Tasa de referencia</span>
+                    <span id="chart-range"></span>
+                </div>
+            </section>
+        </div>
+
+        <section class="card market-card" id="mercados" aria-labelledby="market-title">
+            <div class="card-heading market-heading">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg></span>
+                <div><h2 id="market-title">Tasas populares</h2><p>Cuánto vale 1 dólar estadounidense en otras monedas.</p></div>
+            </div>
+
+            <p class="market-message" id="rates-message" role="status">Cargando tasas…</p>
+            <table class="rates-table">
+                <thead><tr>
+                    <th scope="col">Moneda</th>
+                    <th scope="col">Por 1 USD</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col"><span class="visually-hidden">Acción</span></th>
+                </tr></thead>
+                <tbody id="rates-body"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span>Divisas Mágicas</span>
+            <p>Tasas de referencia con fines informativos. Datos de <a href="https://frankfurter.dev/">Frankfurter</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>

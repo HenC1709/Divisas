@@ -1,0 +1,81 @@
+.currency-flag {
+    position: relative;
+    display: inline-grid;
+    width: 23px;
+    height: 16px;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.currency-flag[data-currency] {
+    background: var(--flag, transparent);
+    color: var(--flag-text, inherit);
+}
+
+.currency-flag:is([data-currency='USD'], [data-currency='EUR'], [data-currency='GBP'],
+    [data-currency='JPY'], [data-currency='COP'], [data-currency='MXN'], [data-currency='VES']) {
+    --flag-text: transparent;
+    box-shadow: inset 0 0 0 1px #ffffff24;
+    font-size: 0;
+}
+
+[data-currency='USD'] {
+    --flag: repeating-linear-gradient(#bb3150 0 1.25px, #faf3f6 1.25px 2.48px);
+}
+
+.currency-flag[data-currency='USD']::after {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 10px;
+    height: 9px;
+    background: radial-gradient(#edeefe .4px, transparent .9px) 0 0 / 3px 3px, #333e7d;
+    content: '';
+}
+
+[data-currency='EUR'] { --flag: #224998; }
+
+.currency-flag[data-currency='EUR']::after {
+    position: absolute;
+    width: 1.5px;
+    height: 1.5px;
+    transform: translateY(-4px);
+    border-radius: 50%;
+    background: #ffdc54;
+    box-shadow: 3px 1px #ffdc54, 4px 4px #ffdc54, 3px 7px #ffdc54, 0 8px #ffdc54,
+        -3px 7px #ffdc54, -4px 4px #ffdc54, -3px 1px #ffdc54;
+    content: '';
+}
+
+[data-currency='GBP'] {
+    --flag: linear-gradient(90deg, transparent 44%, #bf3856 44% 56%, transparent 56%),
+        linear-gradient(transparent 41%, #bf3856 41% 59%, transparent 59%),
+        linear-gradient(90deg, transparent 37%, #fff4fa 37% 63%, transparent 63%),
+        linear-gradient(transparent 33%, #fff4fa 33% 67%, transparent 67%),
+        linear-gradient(35deg, #264276 44%, #fff4fa 44% 56%, #264276 56%);
+}
+
+[data-currency='JPY'] { --flag: radial-gradient(circle, #c93657 0 26%, #faf4f7 28%); }
+[data-currency='COP'] { --flag: linear-gradient(#f5cc4c 50%, #2b4eaa 50% 75%, #d54261 75%); }
+[data-currency='MXN'] { --flag: linear-gradient(90deg, #268567 33%, #f5eef3 33% 67%, #ce3c5b 67%); }
+[data-currency='VES'] { --flag: linear-gradient(#f5cc4c 33%, #2e51a6 33% 67%, #d54261 67%); }
+
+.currency-flag[data-currency='MXN']::after {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #7b6243;
+    content: '';
+}
+
+.currency-flag[data-currency='VES']::after {
+    position: absolute;
+    color: #f4f1ff;
+    font-size: 5px;
+    letter-spacing: .55px;
+    content: '••••••••';
+}
